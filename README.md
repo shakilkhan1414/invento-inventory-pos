@@ -1,66 +1,113 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<img src=".github/assets/banner.svg" width="100%" alt="Invento: inventory and point of sale"/>
 
-## About Laravel
+<br/>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<img src="https://img.shields.io/badge/Laravel-9-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 9"/>
+<img src="https://img.shields.io/badge/PHP-8-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8"/>
+<img src="https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3"/>
+<img src="https://img.shields.io/badge/Vite-4-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 4"/>
+<img src="https://img.shields.io/badge/Auth-JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT"/>
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+</div>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Invento** is an inventory and point-of-sale (POS) system for small shops: a **Laravel 9 REST API** with a **Vue 3 single-page app** (Composition API, `<script setup>`). It covers the daily work of a shop: products and stock, suppliers and customers, selling at the counter, staff salaries and expenses, all summed up on one dashboard.
 
-## Learning Laravel
+## ✨ Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+<table>
+<tr><td valign="top" width="50%">
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+**🛒 Point of sale**
+- Product grid with search and **category tabs**
+- Cart: add, remove, change quantities
+- Choose the customer and payment method
+- VAT, total, paid and due calculated at checkout
+- Checkout creates the order and its line items and **reduces stock**
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**📦 Inventory**
+- Products with category, supplier, buying and selling price, quantity and image
+- **Stock-out badges** on the dashboard
+- Categories and suppliers
 
-## Laravel Sponsors
+</td><td valign="top" width="50%">
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+**👥 People & money**
+- Customers, suppliers and employees, each with a photo
+- **Payroll:** pay salaries by month, with **double-payment protection**
+- Expense tracking
+- Orders list and order detail view
 
-### Premium Partners
+**📊 Dashboard**
+- Earnings, sales amount, total customers and total expenses
+- Product availability at a glance
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+**🔐 Auth**
+- JWT login and registration (`tymon/jwt-auth`)
+- Image uploads resized to 200×200 on the server (Intervention Image)
 
-## Contributing
+</td></tr>
+</table>
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🏗️ Architecture
 
-## Code of Conduct
+```mermaid
+flowchart LR
+  SPA[Vue 3 SPA<br/>Vue Router 4] -- "REST + JWT" --> API[Laravel 9 API]
+  API --> CRUD[Resource controllers<br/>employee · supplier · customer · category · product · expense · salary]
+  API --> POS[Cart & Order controllers<br/>POS checkout]
+  API --> STAT[HomeController<br/>statistics]
+  CRUD --> IMG[Intervention Image<br/>resize & store]
+  API --> DB[(MySQL)]
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Data model:** `products` → `categories`, `suppliers` · `orders` → `customers`, `order_details` → `products` · `salaries` → `employees` · `expenses` · `pos` (cart)
 
-## Security Vulnerabilities
+## 🔌 API overview
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Area | Endpoints |
+|---|---|
+| Auth | `POST /api/auth/login` · `signup` · `logout` · `refresh` · `me` |
+| Resources | `/api/employee` · `/api/supplier` · `/api/customer` · `/api/category` · `/api/product` · `/api/expense` · `/api/salary` (REST) |
+| Payroll | `POST /api/salary/pay/{employee}` |
+| POS | `/api/addToCart/{id}` · `/api/cart/products` · `/api/cart/increment/{id}` · `/api/cart/decrement/{id}` · `/api/cart/remove/{id}` · `POST /api/order/complete` |
+| Orders & stats | `GET /api/orders` · `/api/order/view/{id}` · `/api/order/orderDetails/{id}` · `/api/statistics` |
 
-## License
+## 🚀 Getting started
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Requirements:** PHP 8+, Composer, Node 18+, MySQL.
+
+```bash
+git clone https://github.com/shakilkhan1414/invento-inventory-pos.git
+cd invento-inventory-pos
+
+composer install
+cp .env.example .env              # set DB_*
+php artisan key:generate
+php artisan jwt:secret
+
+# Database: import the bundled schema + sample data (products, customers, orders…)
+mysql -u root -p your_database < inventory-management-app.sql
+
+npm install
+npm run dev                       # or: npm run build
+php artisan serve                 # http://localhost:8000
+```
+
+Then click **Register** to create an account and log in.
+
+## 🗺️ Roadmap
+
+- [ ] Protect all resource routes with the JWT middleware
+- [ ] Per-user carts and POST endpoints for cart actions
+- [ ] Decimal money columns and foreign-key constraints
+- [ ] Configurable VAT, sales reports and invoice PDF
+
+<div align="center">
+<br/>
+
+Built by **[MD Shakil Khan](https://github.com/shakilkhan1414)** · [Portfolio](https://shakildev.com) · [LinkedIn](https://www.linkedin.com/in/shakilkhan19/)
+
+</div>

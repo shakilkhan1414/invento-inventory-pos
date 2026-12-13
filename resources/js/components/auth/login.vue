@@ -13,8 +13,8 @@ onBeforeMount(() => {
 });
 
 const formData=reactive({
-    email: 'khan.shakil.1414@gmail.com',
-    password: 'admin'
+    email: '',
+    password: ''
 })
 
 let errors=reactive({
